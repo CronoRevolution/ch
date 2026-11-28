@@ -98,6 +98,7 @@
   .fichaje .ok{color:var(--green); font-size:0.62rem; margin-left:auto;}
   .fichaje button{background:transparent; border:none; color:var(--red);
         font-size:1.1rem; cursor:pointer; padding:0.2rem 0.4rem;}
+  .fichaje button.corr{color:var(--cyan); font-size:1rem;}
   .setup{gap:0.9rem;}
   .banner{padding:0.5rem 0.8rem; border-radius:8px; font-size:0.72rem; font-weight:700;
         text-align:center;}
@@ -230,7 +231,7 @@ const firebaseConfig = {
   databaseURL: "https://enduro-revolution-live-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "enduro-revolution-live",
 };
-const APP_VER="DEMO 3.7";   // súbelo en cada cambio (y CACHE en sw.js)
+const APP_VER="DEMO 3.8";   // súbelo en cada cambio (y CACHE en sw.js)
 let db=null, connected=false, ultimaSubidaOk=0, pruebaEscrituraOk=false;
 let ultimaLecturaFB=0;   // última vez que Firebase nos envió algo (prueba de conexión)
 let autenticado=false;   // sesión anónima activa (necesaria para escribir)
@@ -715,6 +716,8 @@ let promptInstalar = null;   // evento de instalación (Chrome/Android)
 // El claro es para sol directo; el oscuro para poca luz y ahorrar batería.
 let tema = (()=>{ try{return demoStorage.getItem("ch_tema")||"auto";}catch(e){return "auto";} })();
 let modoManual = false;      // pantalla de introducir hora a mano
+const anuladoOkEn = {};      // id → cuándo se confirmó su borrado en el programa (v3.8)
+let corrigiendo = null;      // {id,horaMs,dorsal} del fichaje que se corrige con ✏ (v3.8)
 let horaManual = "";         // dígitos tecleados (HHMM)
 let ultimoError = "";  // texto del último fallo de subida (para diagnóstico)
 let setupPrevio = null;  // configuración anterior, para no reescribirla al corregir
@@ -767,7 +770,7 @@ function fmtHoraMs(ms){
 }
 
 // --- Fichar un paso ---
-function fichar(dorsal, horaMs, varios){
+function fichar(dorsal, horaMs, varios, tras){
   const d=String(dorsal).trim();
   if(!d) return;
   const f={ id: (Date.now()+"_"+Math.random().toString(36).slice(2,7)),
@@ -776,6 +779,7 @@ function fichar(dorsal, horaMs, varios){
             // Solo para el registro local (exportar): no se suben, el cuerpo
             // que va a Firebase se arma campo a campo en sincronizar().
             ctrl:setup?setup.ctrl:null, codigo:setup?setup.codigo:null };
+  if(tras) f.tras=tras;   // corrección de otro fichaje (✏): ver esperaCorreccion
   queue.unshift(f);
   save(LS_QUEUE, queue);
   if(varios) return;   // confirmarSeleccion avisa, sube y repinta una sola vez
@@ -795,7 +799,19 @@ function sincronizar(){
   // No exigimos `connected`: intentamos siempre. Si hay red, sube; si no, falla
   // y se reintenta luego. Evita bloquearse por un indicador con falsos negativos.
   if(!db || syncing || !setup || !autenticado) return;
-  const pend = queue.filter(f=>!f.synced && !f.anulado);
+  // Una corrección (✏) no sube hasta que el programa haya retirado la hora
+  // vieja y pasen unos segundos: si llegara antes, el programa vería ocupada
+  // esa vuelta y la colocaría en la siguiente o la marcaría dudosa.
+  const esperaCorreccion=f=>{
+    if(!f.tras) return false;
+    const v=queue.find(x=>x.id===f.tras);
+    if(v&&v.anulPend) return true;
+    // Al confirmarse el borrado el viejo sale de la lista: la hora se guarda aparte.
+    const okTs=(v&&v.anuladoOkTs)||anuladoOkEn[f.tras]||0;
+    if(!v&&!okTs) return false;          // nunca llegó a subir: nada que esperar
+    return Date.now()-okTs<4000;
+  };
+  const pend = queue.filter(f=>!f.synced && !f.anulado && !esperaCorreccion(f));
   if(!pend.length) return;
   syncing=true;
   const ref = db.ref("chFichajes/"+encodeURIComponent(setup.codigo||"sincodigo")+"/"+setup.controlId);
@@ -870,9 +886,9 @@ function pushPresencia(){
 }
 setInterval(pushPresencia, 20000);
 
-function anular(id){
+function anular(id,sinPreguntar){
   const f=queue.find(x=>x.id===id); if(!f) return;
-  if(!confirm(`¿Anular el fichaje del dorsal ${f.dorsal} (${fmtHora(f.horaMs).slice(0,5)})?\n\nSe borrará también del programa.`))return;
+  if(!sinPreguntar&&!confirm(`¿Anular el fichaje del dorsal ${f.dorsal} (${fmtHora(f.horaMs).slice(0,5)})?\n\nSe borrará también del programa.`))return;
 
   // Si nunca llegó a subir, no hay nada que deshacer en el servidor.
   if(!f.synced || !db || !setup){
@@ -908,7 +924,7 @@ function intentarAnulaciones(){
 
   const borrarUno=(f)=>{
     // Caso normal: conocemos el identificador del registro subido.
-    if(f.pushId) return db.ref(base+"/"+f.pushId).remove().then(()=>{ f.anulPend=false; });
+    if(f.pushId) return db.ref(base+"/"+f.pushId).remove().then(()=>{ f.anulPend=false; f.anuladoOkTs=Date.now(); anuladoOkEn[f.id]=f.anuladoOkTs; });
     // Fichajes subidos con versiones anteriores: no guardaban el identificador.
     // Se localizan por dorsal + hora exacta.
     return db.ref(base).once("value").then(snap=>{
@@ -918,8 +934,8 @@ function intentarAnulaciones(){
         return String(r.dorsal)===String(f.dorsal) && Math.abs((r.horaMs||0)-f.horaMs)<1000;
       });
       // No está: o nunca llegó, o ya se borró. En ambos casos, cumplido.
-      if(!claves.length){ f.anulPend=false; return; }
-      return Promise.all(claves.map(k=>db.ref(base+"/"+k).remove())).then(()=>{ f.anulPend=false; });
+      if(!claves.length){ f.anulPend=false; f.anuladoOkTs=Date.now(); anuladoOkEn[f.id]=f.anuladoOkTs; return; }
+      return Promise.all(claves.map(k=>db.ref(base+"/"+k).remove())).then(()=>{ f.anulPend=false; f.anuladoOkTs=Date.now(); anuladoOkEn[f.id]=f.anuladoOkTs; });
     });
   };
 
@@ -1064,7 +1080,7 @@ function pantallaHoraManual(){
   return `
   <div class="wrap">
     <header>
-      <div><div class="t">Hora manual</div><div class="sub">Dorsal ${dorsalActual||"—"} · CH${setup.ctrl||"?"}</div></div>
+      <div><div class="t">${corrigiendo?"Corregir hora":"Hora manual"}</div><div class="sub">Dorsal ${dorsalActual||"—"} · CH${setup.ctrl||"?"}${corrigiendo?` · antes ${fmtHora(corrigiendo.horaMs).slice(0,5)}`:""}</div></div>
     </header>
     <main>
       <div class="card" style="text-align:center">
@@ -1394,7 +1410,7 @@ function pantallaFichar(){
               ${f.anulado?'<span class="pend">⏳ anulando…</span>'
                 :f.synced?(codigoMalo()?'<span class="pend">⚠ código malo</span>':'<span class="ok">✓ subido</span>')
                 :'<span class="pend">⏳ local</span>'}
-              ${f.anulado?'':`<button onclick="anular('${f.id}')" title="Anular">✕</button>`}
+              ${f.anulado?'':`<button class="corr" onclick="corregir('${f.id}')" title="Corregir la hora">✏</button><button onclick="anular('${f.id}')" title="Anular">✕</button>`}
             </div>`).join('') || '<div class="mini">Aún no has fichado a nadie.</div>'}
         </div>
         ${queue.length?`<button class="btnSec" style="width:100%;margin-top:0.5rem" onclick="exportarFichajes()">⬇ Exportar todos los fichajes de este móvil (${queue.length})</button>`:''}
@@ -1547,7 +1563,18 @@ window.teclaHora=function(t){
   render();
 };
 window.cancelarHoraManual=function(){
-  modoManual=false; horaManual=""; render();
+  modoManual=false; horaManual=""; corrigiendo=null; render();
+};
+// ✏ Corregir (v3.8): abre la hora manual con el dorsal y la hora del fichaje;
+// al confirmar se ficha la nueva y se anula la vieja (también en el programa,
+// como la ✕). Primero la nueva: si algo fallara a medias, no se pierde el paso.
+window.corregir=function(id){
+  const f=queue.find(x=>x.id===id); if(!f||f.anulado) return;
+  corrigiendo={id:f.id,horaMs:f.horaMs,dorsal:String(f.dorsal)};
+  dorsalActual=String(f.dorsal);
+  const d=new Date(f.horaMs);
+  horaManual=String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
+  modoManual=true; render();
 };
 window.confirmarHoraManual=function(){
   if(horaManual.length!==4)return;
@@ -1556,6 +1583,15 @@ window.confirmarHoraManual=function(){
   const now=new Date(horaOficialMs());
   now.setHours(h,m,0,0);   // segundos a cero: en CH solo cuentan los minutos
   modoManual=false; horaManual="";
+  if(corrigiendo){
+    const c=corrigiendo; corrigiendo=null;
+    const viejo=new Date(c.horaMs);
+    if(viejo.getHours()===h&&viejo.getMinutes()===m){ toast("Es la misma hora: no se cambia nada"); dorsalActual=""; render(); return; }
+    anular(c.id,true);                 // primero se retira la vieja…
+    fichar(c.dorsal, now.getTime(), false, c.id);   // …y la nueva espera a que el programa la quite
+    toast(`✏ #${c.dorsal}: ${fmtHora(c.horaMs).slice(0,5)} → ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`);
+    return;
+  }
   fichar(dorsalActual, now.getTime());
 };
 window.confirmarControl=function(){
