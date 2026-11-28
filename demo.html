@@ -169,8 +169,8 @@
   window.demoStorage={getItem:function(k){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null;},
     setItem:function(k,v){mem[k]=String(v);if(k==='ch_setup')setTimeout(reemitir,50);},
     removeItem:function(k){delete mem[k];},clear:function(){mem={};}};
-  var RIDERS=[{"id":"d0","dorsal":"1","fullName":"GARCÍA LÓPEZ, Javier","categoria":"Enduro 91 - SUP"},{"id":"d1","dorsal":"2","fullName":"MARTÍN RUIZ, Pablo","categoria":"Enduro 91 - SUP"},{"id":"d2","dorsal":"3","fullName":"SÁNCHEZ GIL, Carlos","categoria":"Enduro 91 - SUP"},{"id":"d3","dorsal":"4","fullName":"FERNÁNDEZ DÍAZ, Luis","categoria":"Enduro 91 - SUP"},{"id":"d4","dorsal":"7","fullName":"GÓMEZ MORENO, Andrés","categoria":"Enduro 91 - 125 cc"},{"id":"d5","dorsal":"8","fullName":"PÉREZ ALONSO, Sergio","categoria":"Enduro 91 - 125 cc"},{"id":"d6","dorsal":"9","fullName":"RODRÍGUEZ SANZ, Iván","categoria":"Enduro 91 - 125 cc"},{"id":"d7","dorsal":"10","fullName":"LÓPEZ BLANCO, Raúl","categoria":"Enduro 91 - 125 cc"},{"id":"d8","dorsal":"13","fullName":"DÍAZ CASTRO, Óscar","categoria":"TRAIL 99"},{"id":"d9","dorsal":"14","fullName":"MORENO ORTEGA, Diego","categoria":"TRAIL 99"},{"id":"d10","dorsal":"15","fullName":"ÁLVAREZ RUBIO, Jorge","categoria":"TRAIL 99"},{"id":"d11","dorsal":"16","fullName":"ROMERO MOLINA, Álvaro","categoria":"TRAIL 99"},{"id":"d12","dorsal":"17","fullName":"NAVARRO DELGADO, Hugo","categoria":"TRAIL 99"},{"id":"d13","dorsal":"21","fullName":"TORRES SUÁREZ, Marcos","categoria":"Enduro 82 - SUP"},{"id":"d14","dorsal":"22","fullName":"RAMOS VEGA, Adrián","categoria":"Enduro 82 - SUP"},{"id":"d15","dorsal":"23","fullName":"GARCÍA LÓPEZ, Javier 2","categoria":"Enduro 82 - SUP"},{"id":"d16","dorsal":"24","fullName":"MARTÍN RUIZ, Pablo 2","categoria":"Enduro 82 - SUP"},{"id":"d17","dorsal":"27","fullName":"SÁNCHEZ GIL, Carlos 2","categoria":"Enduro 82 - 125 cc"},{"id":"d18","dorsal":"28","fullName":"FERNÁNDEZ DÍAZ, Luis 2","categoria":"Enduro 82 - 125 cc"},{"id":"d19","dorsal":"29","fullName":"GÓMEZ MORENO, Andrés 2","categoria":"Enduro 82 - 125 cc"},{"id":"d20","dorsal":"30","fullName":"PÉREZ ALONSO, Sergio 2","categoria":"Enduro 82 - 125 cc"},{"id":"d21","dorsal":"31","fullName":"RODRÍGUEZ SANZ, Iván 2","categoria":"Enduro 82 - 125 cc"},{"id":"d22","dorsal":"32","fullName":"LÓPEZ BLANCO, Raúl 2","categoria":"Enduro 82 - 125 cc"},{"id":"d23","dorsal":"33","fullName":"DÍAZ CASTRO, Óscar 2","categoria":"Enduro 82 - 125 cc"},{"id":"d24","dorsal":"34","fullName":"MORENO ORTEGA, Diego 2","categoria":"Enduro 82 - 125 cc"},{"id":"d25","dorsal":"37","fullName":"ÁLVAREZ RUBIO, Jorge 2","categoria":"TT 79"},{"id":"d26","dorsal":"38","fullName":"ROMERO MOLINA, Álvaro 2","categoria":"TT 79"},{"id":"d27","dorsal":"39","fullName":"NAVARRO DELGADO, Hugo 2","categoria":"TT 79"},{"id":"d28","dorsal":"40","fullName":"TORRES SUÁREZ, Marcos 2","categoria":"TT 79"},{"id":"d29","dorsal":"41","fullName":"RAMOS VEGA, Adrián 2","categoria":"TT 79"},{"id":"d30","dorsal":"43","fullName":"GARCÍA LÓPEZ, Javier 3","categoria":"TT 75"},{"id":"d31","dorsal":"44","fullName":"MARTÍN RUIZ, Pablo 3","categoria":"TT 75"},{"id":"d32","dorsal":"45","fullName":"SÁNCHEZ GIL, Carlos 3","categoria":"TT 75"},{"id":"d33","dorsal":"46","fullName":"FERNÁNDEZ DÍAZ, Luis 3","categoria":"TT 75"},{"id":"d34","dorsal":"51","fullName":"GÓMEZ MORENO, Andrés 3","categoria":"Pre 1991"},{"id":"d35","dorsal":"52","fullName":"PÉREZ ALONSO, Sergio 3","categoria":"Pre 1991"},{"id":"d36","dorsal":"53","fullName":"RODRÍGUEZ SANZ, Iván 3","categoria":"Pre 1991"},{"id":"d37","dorsal":"54","fullName":"LÓPEZ BLANCO, Raúl 3","categoria":"Pre 1991"},{"id":"d38","dorsal":"55","fullName":"DÍAZ CASTRO, Óscar 3","categoria":"Pre 1991"},{"id":"d39","dorsal":"56","fullName":"MORENO ORTEGA, Diego 3","categoria":"Pre 1991"},{"id":"d40","dorsal":"57","fullName":"ÁLVAREZ RUBIO, Jorge 3","categoria":"EVO"},{"id":"d41","dorsal":"58","fullName":"ROMERO MOLINA, Álvaro 3","categoria":"EVO"}];
-  var BASE={"name":"DEMO · Carrera de prueba","numTimeControls":2,"numLaps":3,"numStages":2,"cadence":1,"groupSize":2,"catMinutoNuevo":true,"categories":[{"id":1795710922643,"name":"Enduro 91 - SUP","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":"1"},{"id":1795710922650,"name":"Pre 1991","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false},{"id":5,"name":"EVO","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false},{"id":1795710922644,"name":"Enduro 91 - 125 cc","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":"1"},{"id":1795710922645,"name":"TRAIL 99","numLaps":"","chtimes":{"2-1":"55","3-1":"55","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":"1"},{"id":1795710922646,"name":"Enduro 82 - SUP","numLaps":"","chtimes":{"1-1":"55","2-1":"60","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":"1"},{"id":1795710922647,"name":"Enduro 82 - 125 cc","numLaps":"","chtimes":{"1-1":"55","2-1":"60","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":"2"},{"id":1795710922648,"name":"TT 79","numLaps":"","chtimes":{"1-1":"55","2-1":"60","2-2":"","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":""},{"id":1795710922649,"name":"TT 75","numLaps":"","chtimes":{"1-1":"55","2-1":"60","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false}],"defaultCHTimes":{"1-1":"50","1-2":"20","1-3":"30","2-1":"50","2-2":"20","2-3":"30","3-1":"50","3-2":"20","3-3":"30"},"ultimoCHSinAdelanto":true,"startTime":"10:00","chModo":{},"stageScoring":{}};
+  var RIDERS=[{"id":"d0","dorsal":"1","fullName":"GARCÍA LÓPEZ, Javier","categoria":"Enduro 91 - SUP"},{"id":"d1","dorsal":"2","fullName":"MARTÍN RUIZ, Pablo","categoria":"Enduro 91 - SUP"},{"id":"d2","dorsal":"3","fullName":"SÁNCHEZ GIL, Carlos","categoria":"Enduro 91 - SUP"},{"id":"d3","dorsal":"4","fullName":"FERNÁNDEZ DÍAZ, Luis","categoria":"Enduro 91 - SUP"},{"id":"d4","dorsal":"7","fullName":"GÓMEZ MORENO, Andrés","categoria":"Enduro 91 - 125 cc"},{"id":"d5","dorsal":"8","fullName":"PÉREZ ALONSO, Sergio","categoria":"Enduro 91 - 125 cc"},{"id":"d6","dorsal":"9","fullName":"RODRÍGUEZ SANZ, Iván","categoria":"Enduro 91 - 125 cc"},{"id":"d7","dorsal":"10","fullName":"LÓPEZ BLANCO, Raúl","categoria":"Enduro 91 - 125 cc"},{"id":"d8","dorsal":"13","fullName":"DÍAZ CASTRO, Óscar","categoria":"TRAIL 99"},{"id":"d9","dorsal":"14","fullName":"MORENO ORTEGA, Diego","categoria":"TRAIL 99"},{"id":"d10","dorsal":"15","fullName":"ÁLVAREZ RUBIO, Jorge","categoria":"TRAIL 99"},{"id":"d11","dorsal":"16","fullName":"ROMERO MOLINA, Álvaro","categoria":"TRAIL 99"},{"id":"d12","dorsal":"17","fullName":"NAVARRO DELGADO, Hugo","categoria":"TRAIL 99"},{"id":"d13","dorsal":"18","fullName":"TORRES SUÁREZ, Marcos","categoria":"TRAIL 99"},{"id":"d14","dorsal":"21","fullName":"RAMOS VEGA, Adrián","categoria":"Enduro 82 - SUP"},{"id":"d15","dorsal":"22","fullName":"GARCÍA LÓPEZ, Javier 2","categoria":"Enduro 82 - SUP"},{"id":"d16","dorsal":"23","fullName":"MARTÍN RUIZ, Pablo 2","categoria":"Enduro 82 - SUP"},{"id":"d17","dorsal":"24","fullName":"SÁNCHEZ GIL, Carlos 2","categoria":"Enduro 82 - SUP"},{"id":"d18","dorsal":"27","fullName":"FERNÁNDEZ DÍAZ, Luis 2","categoria":"Enduro 82 - 125 cc"},{"id":"d19","dorsal":"28","fullName":"GÓMEZ MORENO, Andrés 2","categoria":"Enduro 82 - 125 cc"},{"id":"d20","dorsal":"29","fullName":"PÉREZ ALONSO, Sergio 2","categoria":"Enduro 82 - 125 cc"},{"id":"d21","dorsal":"30","fullName":"RODRÍGUEZ SANZ, Iván 2","categoria":"Enduro 82 - 125 cc"},{"id":"d22","dorsal":"31","fullName":"LÓPEZ BLANCO, Raúl 2","categoria":"Enduro 82 - 125 cc"},{"id":"d23","dorsal":"32","fullName":"DÍAZ CASTRO, Óscar 2","categoria":"Enduro 82 - 125 cc"},{"id":"d24","dorsal":"33","fullName":"MORENO ORTEGA, Diego 2","categoria":"Enduro 82 - 125 cc"},{"id":"d25","dorsal":"34","fullName":"ÁLVAREZ RUBIO, Jorge 2","categoria":"Enduro 82 - 125 cc"},{"id":"d26","dorsal":"37","fullName":"ROMERO MOLINA, Álvaro 2","categoria":"TT 79"},{"id":"d27","dorsal":"38","fullName":"NAVARRO DELGADO, Hugo 2","categoria":"TT 79"},{"id":"d28","dorsal":"39","fullName":"TORRES SUÁREZ, Marcos 2","categoria":"TT 79"},{"id":"d29","dorsal":"40","fullName":"RAMOS VEGA, Adrián 2","categoria":"TT 79"},{"id":"d30","dorsal":"41","fullName":"GARCÍA LÓPEZ, Javier 3","categoria":"TT 79"},{"id":"d31","dorsal":"43","fullName":"MARTÍN RUIZ, Pablo 3","categoria":"TT 75"},{"id":"d32","dorsal":"44","fullName":"SÁNCHEZ GIL, Carlos 3","categoria":"TT 75"},{"id":"d33","dorsal":"45","fullName":"FERNÁNDEZ DÍAZ, Luis 3","categoria":"TT 75"},{"id":"d34","dorsal":"46","fullName":"GÓMEZ MORENO, Andrés 3","categoria":"TT 75"},{"id":"d35","dorsal":"51","fullName":"PÉREZ ALONSO, Sergio 3","categoria":"Pre 1991"},{"id":"d36","dorsal":"52","fullName":"RODRÍGUEZ SANZ, Iván 3","categoria":"Pre 1991"},{"id":"d37","dorsal":"53","fullName":"LÓPEZ BLANCO, Raúl 3","categoria":"Pre 1991"},{"id":"d38","dorsal":"54","fullName":"DÍAZ CASTRO, Óscar 3","categoria":"Pre 1991"},{"id":"d39","dorsal":"56","fullName":"MORENO ORTEGA, Diego 3","categoria":"Pre 1991"},{"id":"d40","dorsal":"57","fullName":"ÁLVAREZ RUBIO, Jorge 3","categoria":"EVO"},{"id":"d41","dorsal":"58","fullName":"ROMERO MOLINA, Álvaro 3","categoria":"EVO"}];
+  var BASE={"name":"DEMO · Carrera de prueba","numTimeControls":2,"numLaps":3,"numStages":2,"cadence":1,"groupSize":2,"catMinutoNuevo":true,"categories":[{"id":1795710922643,"name":"Enduro 91 - SUP","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":""},{"id":1795710922650,"name":"Pre 1991","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false},{"id":5,"name":"EVO","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false},{"id":1795710922644,"name":"Enduro 91 - 125 cc","numLaps":"","chtimes":{"1-1":"45","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":""},{"id":1795710922645,"name":"TRAIL 99","numLaps":"","chtimes":{"2-1":"55","3-1":"55","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":""},{"id":1795710922646,"name":"Enduro 82 - SUP","numLaps":"","chtimes":{"1-1":"55","2-1":"60","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":""},{"id":1795710922647,"name":"Enduro 82 - 125 cc","numLaps":"","chtimes":{"1-1":"55","2-1":"60","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":""},{"id":1795710922648,"name":"TT 79","numLaps":"","chtimes":{"1-1":"55","2-1":"60","2-2":"","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false,"pausaTras":""},{"id":1795710922649,"name":"TT 75","numLaps":"","chtimes":{"1-1":"55","2-1":"60","3-1":"60","3-2":"15"},"stageScoring":{},"reverseTop10":false,"inScratch":false}],"defaultCHTimes":{"1-1":"50","1-2":"20","1-3":"30","2-1":"50","2-2":"20","2-3":"30","3-1":"50","3-2":"20","3-3":"30"},"ultimoCHSinAdelanto":true,"startTime":"10:00","chModo":{},"stageScoring":{}};
   var p2=function(n){return String(n).padStart(2,'0');};
   function hoy(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
   function ctrlElegido(){try{var s=JSON.parse(mem.ch_setup||'null');return s&&parseInt(s.ctrl)||1;}catch(e){return 1;}}
@@ -231,7 +231,7 @@ const firebaseConfig = {
   databaseURL: "https://enduro-revolution-live-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "enduro-revolution-live",
 };
-const APP_VER="DEMO 3.8";   // súbelo en cada cambio (y CACHE en sw.js)
+const APP_VER="DEMO 3.9";   // súbelo en cada cambio (y CACHE en sw.js)
 let db=null, connected=false, ultimaSubidaOk=0, pruebaEscrituraOk=false;
 let ultimaLecturaFB=0;   // última vez que Firebase nos envió algo (prueba de conexión)
 let autenticado=false;   // sesión anónima activa (necesaria para escribir)
@@ -361,6 +361,15 @@ function escucharCarrera(){
     const est=s.val()||null;
     if(!carreraInfo||carreraInfo.estado!==est){ carreraInfo={...(carreraInfo||{}),estado:est}; render(); }
   },()=>{});
+}
+// v3.9 (29/11/2026): el móvil empieza limpio en cada carrera. Los fichajes de
+// otros días se quedan guardados (exportar) pero no se enseñan, no cuentan y
+// NUNCA se suben: al cambiar de código o reutilizarlo al día siguiente se
+// subían a la carrera nueva y el programa podía encajarlos como pasos de hoy.
+function esDeHoy(f){
+  if(!f||!f.horaMs) return false;
+  const d=new Date(f.horaMs), p=n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`===hoyISO();
 }
 function hoyISO(){ const d=new Date(horaOficialMs()); const p=n=>String(n).padStart(2,"0");
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
@@ -811,7 +820,7 @@ function sincronizar(){
     if(!v&&!okTs) return false;          // nunca llegó a subir: nada que esperar
     return Date.now()-okTs<4000;
   };
-  const pend = queue.filter(f=>!f.synced && !f.anulado && !esperaCorreccion(f));
+  const pend = queue.filter(f=>!f.synced && !f.anulado && esDeHoy(f) && !esperaCorreccion(f));
   if(!pend.length) return;
   syncing=true;
   const ref = db.ref("chFichajes/"+encodeURIComponent(setup.codigo||"sincodigo")+"/"+setup.controlId);
@@ -873,13 +882,14 @@ function pushPresencia(){
   // estaba fichando y subiendo sin problema. Se comprobó: 1 fichaje subido, 0
   // latidos enviados, y el comisario viendo "En línea y sincronizado".
   if(!db || !hayConexion() || !setup) return;
-  const pend = queue.filter(f=>!f.synced && !f.anulado).length;
-  const ultimo = queue.length ? queue[0].horaMs : null;
+  const hoyQ = queue.filter(esDeHoy);
+  const pend = hoyQ.filter(f=>!f.synced && !f.anulado).length;
+  const ultimo = hoyQ.length ? hoyQ[0].horaMs : null;
   db.ref("chPresencia/"+encodeURIComponent(setup.codigo||"sincodigo")+"/"+setup.controlId).set({
     controlId:setup.controlId, nombre:setup.nombre||"",
     stage:setup.stage||null, ctrl:setup.ctrl||null, comisario:setup.comisario||null,
     lastSeen: firebase.database.ServerValue.TIMESTAMP,
-    totalFichajes: queue.length, pendientes: pend,
+    totalFichajes: hoyQ.length, pendientes: pend,
     ultimoFichajeMs: ultimo,
     clockState, clockOffsetMs: Math.round(clockOffset),
   }).catch(()=>{});
@@ -1041,7 +1051,7 @@ function clockBadge(){
 
 function pantallaConfirmar(){
   const s=setup||{};
-  const pend=queue.filter(f=>!f.synced).length;
+  const pend=queue.filter(f=>!f.synced&&esDeHoy(f)).length;
   const hace=s.guardadoEn?Math.round((Date.now()-s.guardadoEn)/60000):null;
   return `
   <div class="wrap">
@@ -1331,8 +1341,9 @@ setInterval(()=>{
 },1000);
 
 function pantallaFichar(){
-  const pend = queue.filter(f=>!f.synced && !f.anulado).length;
-  const anulPend = queue.filter(f=>f.anulPend).length;
+  const deHoy = queue.filter(esDeHoy), viejos = queue.length-deHoy.length;
+  const pend = deHoy.filter(f=>!f.synced && !f.anulado).length;
+  const anulPend = deHoy.filter(f=>f.anulPend).length;
   const online = hayConexion();
   return `
   <div class="wrap">
@@ -1403,7 +1414,7 @@ function pantallaFichar(){
       <div>
         <label>Últimos fichajes</label>
         <div class="lista" id="lista">
-          ${queue.slice(0,30).map(f=>`
+          ${deHoy.slice(0,30).map(f=>`
             <div class="fichaje"${f.anulado?' style="opacity:0.6"':''}>
               <span class="d"${f.anulado?' style="text-decoration:line-through"':''}>${f.dorsal}</span>
               <span class="hh"${f.anulado?' style="text-decoration:line-through"':''}>${fmtHora(f.horaMs).slice(0,5)}</span>
@@ -1413,6 +1424,7 @@ function pantallaFichar(){
               ${f.anulado?'':`<button class="corr" onclick="corregir('${f.id}')" title="Corregir la hora">✏</button><button onclick="anular('${f.id}')" title="Anular">✕</button>`}
             </div>`).join('') || '<div class="mini">Aún no has fichado a nadie.</div>'}
         </div>
+        ${viejos?`<div class="mini" style="margin-top:0.5rem">Este móvil guarda además ${viejos} fichaje${viejos===1?"":"s"} de otros días: no se ven, no cuentan y no se suben.</div>`:''}
         ${queue.length?`<button class="btnSec" style="width:100%;margin-top:0.5rem" onclick="exportarFichajes()">⬇ Exportar todos los fichajes de este móvil (${queue.length})</button>`:''}
       </div>
     </main>
@@ -1501,7 +1513,7 @@ window.guardarSetup=async function(){
   const prev = setup || setupPrevio;
   const codigoAnterior = prev && prev.codigo ? String(prev.codigo) : null;
   if(codigoAnterior && codigoAnterior!==String(codigo) && queue.length){
-    queue.forEach(f=>{ if(!f.anulado){ f.synced=false; f.pushId=null; } });
+    queue.forEach(f=>{ if(!f.anulado && esDeHoy(f)){ f.synced=false; f.pushId=null; } });
     save(LS_QUEUE, queue);
   }
   setup={ controlId, nombre:`CH${ctrl}`, ctrl, comisario, codigo, guardadoEn:Date.now() };
