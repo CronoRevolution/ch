@@ -231,7 +231,7 @@ const firebaseConfig = {
   databaseURL: "https://enduro-revolution-live-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "enduro-revolution-live",
 };
-const APP_VER="DEMO 3.9";   // súbelo en cada cambio (y CACHE en sw.js)
+const APP_VER="DEMO 3.10";   // súbelo en cada cambio (y CACHE en sw.js)
 let db=null, connected=false, ultimaSubidaOk=0, pruebaEscrituraOk=false;
 let ultimaLecturaFB=0;   // última vez que Firebase nos envió algo (prueba de conexión)
 let autenticado=false;   // sesión anónima activa (necesaria para escribir)
@@ -1163,8 +1163,15 @@ function calcularPrevistos(){
   // Lo fichado en ESTE móvil hoy para este CH, por dorsal
   const hoy=hoyISO();
   const locales={};
+  // v3.10 (29/11/2026, Brañuelas II CH1): un fichaje YA SUBIDO lo manda el
+  // programa. Si en el PC se corrige su hora (o se anula), el móvil ya no lo
+  // encontraba por minuto y lo colocaba en la siguiente vuelta libre: el
+  // piloto salía como «≈V4» o «retrasado» sin estarlo. Solo se suman los que
+  // aún no han subido, o los recién subidos (el programa tarda unos segundos).
+  const ahoraMs=Date.now();
   queue.forEach(f=>{
     if(f.anulado||String(f.ctrl||setup.ctrl)!==String(ctrl)) return;
+    if(f.synced && ahoraMs-(f.horaMs||0)>3*60*1000) return;
     const d=new Date(f.horaMs), p=n=>String(n).padStart(2,"0");
     if(`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`!==hoy) return;
     (locales[String(f.dorsal)]=locales[String(f.dorsal)]||[]).push(f);
