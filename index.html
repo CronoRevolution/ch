@@ -182,7 +182,7 @@ const firebaseConfig = {
   databaseURL: "https://enduro-revolution-live-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "enduro-revolution-live",
 };
-const APP_VER="3.10";   // súbelo en cada cambio (y CACHE en sw.js)
+const APP_VER="3.11";   // súbelo en cada cambio (y CACHE en sw.js)
 let db=null, connected=false, ultimaSubidaOk=0, pruebaEscrituraOk=false;
 let ultimaLecturaFB=0;   // última vez que Firebase nos envió algo (prueba de conexión)
 let autenticado=false;   // sesión anónima activa (necesaria para escribir)
@@ -576,6 +576,9 @@ const getExpected=(rider,cfg,timing)=>{
 };
 
 const checkAutoDsq=(rider,cfg,timing)=>{
+  // Retirado manda sobre la descalificación por horario (11/12/2026, Pablo):
+  // un piloto marcado R no pasa a DSQ aunque llegue fuera de control horario.
+  if(timing&&timing[rider.id]&&timing[rider.id].status==="dnf")return{autoDsq:false,reason:""};
   const nL=getNumLaps(rider,cfg), nC=parseInt(cfg.numTimeControls)||1;
   let cur=rider.startSecs; // siempre desde la hora prevista original
   for(let lap=1;lap<=nL;lap++){
